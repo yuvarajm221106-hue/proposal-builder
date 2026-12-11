@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ApexProposal — UX-003 Proposal Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Header -->
+    <header class="mobile-topbar no-print">
+      <button type="button" id="mobileMenuBtn" class="icon-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <div class="brand-inline">
+        <span class="brand-mark">A</span>
+        <span class="brand-title">ApexProposal</span>
+      </div>
+      <button type="button" class="btn btn-primary btn-sm" id="mobileNewProposalBtn">+ New</button>
+    </header>
+
+    <!-- Sidebar Backdrop (Mobile) -->
+    <div id="sidebarBackdrop" class="sidebar-backdrop no-print" hidden></div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="sidebar no-print" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">A</div>
+          <div>
+            <div class="brand-title">ApexProposal</div>
+            <div class="brand-subtitle">UX-003 Studio Suite</div>
+          </div>
+        </div>
+        <button type="button" id="closeSidebarBtn" class="icon-btn mobile-only" aria-label="Close navigation menu">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <button type="button" class="nav-item active" data-view="dashboard" id="navDashboard">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="14" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+          </svg>
+          <span>Dashboard</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="editor" id="navEditor">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="12" y1="18" x2="12" y2="12"></line>
+            <line x1="9" y1="15" x2="15" y2="15"></line>
+          </svg>
+          <span id="navEditorLabel">Create Proposal</span>
+        </button>
+
+        <button type="button" class="nav-item" data-view="preview" id="navPreview">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+          <span>Proposal Preview</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-card">
+        <div class="sidebar-card-label">Sender Workspace</div>
+        <div class="sidebar-card-name">Northstar Digital Co.</div>
+        <div class="sidebar-card-meta">Fictional Demo Workspace</div>
+        <button type="button" class="btn btn-outline-light btn-sm btn-block" id="resetDemoBtn">
+          Reset Sample Data
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- VIEW 1: PROFESSIONAL DASHBOARD -->
+      <section id="view-dashboard" class="view-section active" aria-labelledby="dashboardHeading">
+        <div class="page-header no-print">
+          <div>
+            <p class="eyebrow">Workspace Overview</p>
+            <h1 id="dashboardHeading">Proposals Dashboard</h1>
+            <p class="page-subtitle">Manage client proposals, track pipeline value, and generate print-ready documents.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-primary" id="dashboardNewProposalBtn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              <span>Create Proposal</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Metrics -->
+        <div class="kpi-grid no-print">
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Total Proposals</span>
+              <span class="kpi-icon navy-tint">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiTotalCount">0</div>
+            <div class="kpi-foot" id="kpiDraftCount">0 drafts in progress</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Total Pipeline Value</span>
+              <span class="kpi-icon navy-tint">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="12" y1="1" x2="12" y2="23"></line>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiTotalValue">$0.00</div>
+            <div class="kpi-foot">Across all active proposals</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Approved Revenue</span>
+              <span class="kpi-icon success-tint">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiApprovedValue">$0.00</div>
+            <div class="kpi-foot" id="kpiApprovedCount">0 approved proposals</div>
+          </article>
+
+          <article class="kpi-card">
+            <div class="kpi-header">
+              <span class="kpi-label">Average Deal Size</span>
+              <span class="kpi-icon navy-tint">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+            </div>
+            <div class="kpi-value" id="kpiAvgValue">$0.00</div>
+            <div class="kpi-foot" id="kpiPendingCount">0 awaiting client review</div>
+          </article>
+        </div>
+
+        <!-- Filter & Proposals Table -->
+        <div class="panel no-print">
+          <div class="panel-toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="searchInput"
+                placeholder="Search by proposal title, number, or client..."
+                aria-label="Search proposals"
+              />
+            </div>
+
+            <div class="toolbar-filters">
+              <select id="statusFilter" aria-label="Filter proposals by status">
+                <option value="all">All Statuses</option>
+                <option value="Draft">Draft</option>
+                <option value="Sent">Sent</option>
+                <option value="Approved">Approved</option>
+                <option value="Declined">Declined</option>
+              </select>
+
+              <select id="sortSelect" aria-label="Sort proposals">
+                <option value="updated-desc">Newest Updated</option>
+                <option value="total-desc">Highest Value</option>
+                <option value="total-asc">Lowest Value</option>
+                <option value="title-asc">Title (A-Z)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="proposals-table" aria-label="Saved Proposals">
+              <thead>
+                <tr>
+                  <th>Proposal</th>
+                  <th>Client</th>
+                  <th>Dates</th>
+                  <th>Status</th>
+                  <th class="text-right">Total</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="proposalsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="emptyState" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+              </svg>
+            </div>
+            <h3 id="emptyStateTitle">No proposals found</h3>
+            <p id="emptyStateSubtitle">Create your first proposal or adjust your search filters.</p>
+            <button type="button" class="btn btn-primary" id="emptyCreateBtn">+ Create Proposal</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 2: CREATE / EDIT PROPOSAL FORM -->
+      <section id="view-editor" class="view-section" aria-labelledby="editorHeading" hidden>
+        <div class="page-header no-print">
+          <div>
+            <p class="eyebrow" id="editorEyebrow">New Document</p>
+            <h1 id="editorHeading">Create Proposal</h1>
+            <p class="page-subtitle">Fill in client details, scope, and line items. Totals update automatically.</p>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="btn btn-secondary" id="editorCancelBtn">Back to Dashboard</button>
+            <button type="button" class="btn btn-outline-navy" id="editorPreviewBtn">Preview</button>
+            <button type="button" class="btn btn-primary" id="saveProposalBtn">Save Proposal</button>
+          </div>
+        </div>
+
+        <form id="proposalForm" class="editor-grid" novalidate>
+          <div class="editor-main">
+            <!-- Section A: Proposal Metadata -->
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <h2>1. Proposal Details</h2>
+                <span class="panel-hint">Core metadata &amp; status</span>
+              </div>
+              <div class="form-grid">
+                <div class="form-group span-2">
+                  <label for="proposalTitle">Proposal Title <span class="req">*</span></label>
+                  <input type="text" id="proposalTitle" required placeholder="e.g., Enterprise Web Platform Redesign" />
+                </div>
+
+                <div class="form-group">
+                  <label for="proposalNumber">Proposal # <span class="req">*</span></label>
+                  <input type="text" id="proposalNumber" required placeholder="PROP-2026-001" />
+                </div>
+
+                <div class="form-group">
+                  <label for="proposalStatus">Status</label>
+                  <select id="proposalStatus">
+                    <option value="Draft">Draft</option>
+                    <option value="Sent">Sent</option>
+                    <option value="Approved">Approved</option>
+                    <option value="Declined">Declined</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="issueDate">Issue Date <span class="req">*</span></label>
+                  <input type="date" id="issueDate" required />
+                </div>
+
+                <div class="form-group">
+                  <label for="validUntil">Valid Until <span class="req">*</span></label>
+                  <input type="date" id="validUntil" required />
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="executiveSummary">Executive Summary / Scope of Work</label>
+                  <textarea id="executiveSummary" rows="3" placeholder="Outline the project goals, deliverables, and timeline..."></textarea>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section B: Client Information -->
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <h2>2. Client Information</h2>
+                <span class="panel-hint">Recipient details shown on the proposal</span>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="clientName">Client Contact Name <span class="req">*</span></label>
+                  <input type="text" id="clientName" required placeholder="e.g., Elena Vance" />
+                </div>
+
+                <div class="form-group">
+                  <label for="clientCompany">Company Name <span class="req">*</span></label>
+                  <input type="text" id="clientCompany" required placeholder="e.g., Vanguard Logistics Group" />
+                </div>
+
+                <div class="form-group">
+                  <label for="clientEmail">Client Email <span class="req">*</span></label>
+                  <input type="email" id="clientEmail" required placeholder="elena.vance@vanguard-example.com" />
+                </div>
+
+                <div class="form-group">
+                  <label for="clientPhone">Phone Number</label>
+                  <input type="tel" id="clientPhone" placeholder="+1 (555) 234-8910" />
+                </div>
+
+                <div class="form-group span-2">
+                  <label for="clientAddress">Billing / Office Address</label>
+                  <input type="text" id="clientAddress" placeholder="450 Harbor View Blvd, Suite 800, Seattle, WA 98101" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Section C: Line Items Manager -->
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <div>
+                  <h2>3. Line Items &amp; Pricing</h2>
+                  <span class="panel-hint">Add, edit, or delete services and deliverables</span>
+                </div>
+                <button type="button" class="btn btn-outline-navy btn-sm" id="toggleAddItemBtn">
+                  + Add Line Item
+                </button>
+              </div>
+
+              <!-- Add / Edit Line Item Inline Box -->
+              <div id="lineItemFormBox" class="line-item-editor">
+                <div class="line-item-editor-title" id="lineItemFormTitle">Add New Line Item</div>
+                <div class="form-grid item-form-grid">
+                  <div class="form-group span-2">
+                    <label for="itemName">Service / Deliverable Name <span class="req">*</span></label>
+                    <input type="text" id="itemName" placeholder="e.g., UX Discovery &amp; Wireframing" />
+                  </div>
+
+                  <div class="form-group span-2">
+                    <label for="itemDescription">Description</label>
+                    <input type="text" id="itemDescription" placeholder="Short scope details for this deliverable" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="itemQty">Quantity <span class="req">*</span></label>
+                    <input type="number" id="itemQty" min="1" step="1" value="1" />
+                  </div>
+
+                  <div class="form-group">
+                    <label for="itemPrice">Unit Price ($) <span class="req">*</span></label>
+                    <input type="number" id="itemPrice" min="0" step="0.01" value="0" />
+                  </div>
+                </div>
+                <div class="line-item-editor-actions">
+                  <div class="live-item-preview">
+                    Item Total: <strong id="itemLiveTotal">$0.00</strong>
+                  </div>
+                  <div class="btn-group">
+                    <button type="button" class="btn btn-secondary btn-sm" id="cancelEditItemBtn" hidden>Cancel Edit</button>
+                    <button type="button" class="btn btn-primary btn-sm" id="commitItemBtn">Add Item</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Line Items List Table -->
+              <div class="table-wrap">
+                <table class="line-items-table" aria-label="Proposal Line Items">
+                  <thead>
+                    <tr>
+                      <th>Item &amp; Description</th>
+                      <th class="text-right">Qty</th>
+                      <th class="text-right">Unit Price</th>
+                      <th class="text-right">Line Total</th>
+                      <th class="text-right">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="lineItemsBody"></tbody>
+                </table>
+              </div>
+
+              <div id="noItemsBanner" class="inline-empty" hidden>
+                No line items yet. Add at least one service or product above.
+              </div>
+            </div>
+
+            <!-- Section D: Terms & Sender Info -->
+            <div class="panel form-panel">
+              <div class="panel-header">
+                <h2>4. Terms &amp; Prepared By</h2>
+                <span class="panel-hint">Payment terms and sender signature info</span>
+              </div>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="senderCompany">Your Company Name</label>
+                  <input type="text" id="senderCompany" value="Northstar Digital Co." />
+                </div>
+                <div class="form-group">
+                  <label for="senderEmail">Your Contact Email</label>
+                  <input type="email" id="senderEmail" value="hello@northstardigital.example" />
+                </div>
+                <div class="form-group span-2">
+                  <label for="proposalTerms">Terms &amp; Payment Conditions</label>
+                  <textarea id="proposalTerms" rows="3" placeholder="e.g., 50% upfront upon approval, 50% upon final delivery. Net 15 payment terms."></textarea>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sticky Summary Calculator Column -->
+          <aside class="editor-sidebar">
+            <div class="panel summary-card">
+              <h2>Financial Summary</h2>
+              <p class="summary-subtitle">Automatic real-time price calculation</p>
+
+              <div class="calc-controls">
+                <div class="form-group">
+                  <label for="discountType">Discount Type</label>
+                  <div class="input-split">
+                    <select id="discountType" aria-label="Discount Type">
+                      <option value="percent">Percentage (%)</option>
+                      <option value="fixed">Fixed Amount ($)</option>
+                    </select>
+                    <input type="number" id="discountValue" min="0" step="0.01" value="0" aria-label="Discount Value" />
+                  </div>
+                </div>
+
+                <div class="form-group">
+                  <label for="taxRate">Tax Rate (%)</label>
+                  <input type="number" id="taxRate" min="0" max="100" step="0.1" value="8.5" />
+                </div>
+              </div>
+
+              <div class="summary-breakdown">
+                <div class="summary-row">
+                  <span>Items Count</span>
+                  <strong id="summaryItemCount">0</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <strong id="summarySubtotal">$0.00</strong>
+                </div>
+                <div class="summary-row">
+                  <span id="summaryDiscountLabel">Discount</span>
+                  <strong class="text-danger" id="summaryDiscount">-$0.00</strong>
+                </div>
+                <div class="summary-row">
+                  <span id="summaryTaxLabel">Tax (8.5%)</span>
+                  <strong id="summaryTax">$0.00</strong>
+                </div>
+                <div class="summary-divider"></div>
+                <div class="summary-row grand-total">
+                  <span>Grand Total</span>
+                  <strong id="summaryGrandTotal">$0.00</strong>
+                </div>
+              </div>
+
+              <div id="formValidationError" class="form-alert" role="alert" hidden></div>
+
+              <div class="summary-actions">
+                <button type="submit" class="btn btn-primary btn-block" id="submitSaveProposalBtn">
+                  Save Proposal
+                </button>
+                <button type="button" class="btn btn-outline-navy btn-block" id="sidebarPreviewBtn">
+                  Save &amp; Preview Document
+                </button>
+              </div>
+            </div>
+          </aside>
+        </form>
+      </section>
+
+      <!-- VIEW 3: PROPOSAL PREVIEW & PRINT PAGE -->
+      <section id="view-preview" class="view-section" aria-labelledby="previewDocTitle" hidden>
+        <div class="preview-toolbar no-print">
+          <div class="preview-toolbar-left">
+            <button type="button" class="btn btn-secondary" id="previewBackDashboardBtn">← Dashboard</button>
+            <button type="button" class="btn btn-outline-navy" id="previewEditBtn">Edit Proposal</button>
+          </div>
+          <div class="preview-toolbar-right">
+            <select id="previewSwitcher" aria-label="Select proposal to preview"></select>
+            <button type="button" class="btn btn-primary" id="printProposalBtn">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                <rect x="6" y="14" width="12" height="8"></rect>
+              </svg>
+              <span>Print / Save PDF</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Printable Document Sheet -->
+        <article class="proposal-sheet" id="proposalSheet">
+          <header class="sheet-header">
+            <div class="sheet-brand">
+              <div class="sheet-logo" aria-hidden="true">A</div>
+              <div>
+                <div class="sheet-sender-name" id="pvSenderCompany">Northstar Digital Co.</div>
+                <div class="sheet-sender-email" id="pvSenderEmail">hello@northstardigital.example</div>
+              </div>
+            </div>
+            <div class="sheet-meta-box">
+              <div class="sheet-doc-label">BUSINESS PROPOSAL</div>
+              <div class="sheet-number" id="pvNumber">PROP-2026-001</div>
+              <span class="status-badge" id="pvStatusBadge">Draft</span>
+            </div>
+          </header>
+
+          <div class="sheet-hero">
+            <h1 id="previewDocTitle">Proposal Title</h1>
+            <div class="sheet-dates">
+              <div><span>Issued:</span> <strong id="pvIssueDate">—</strong></div>
+              <div><span>Valid Until:</span> <strong id="pvValidUntil">—</strong></div>
+            </div>
+          </div>
+
+          <div class="sheet-parties">
+            <div class="party-card">
+              <div class="party-label">Prepared For</div>
+              <div class="party-company" id="pvClientCompany">Client Company</div>
+              <div class="party-line" id="pvClientName">Client Contact</div>
+              <div class="party-line" id="pvClientEmail">client@example.com</div>
+              <div class="party-line" id="pvClientPhone"></div>
+              <div class="party-line" id="pvClientAddress"></div>
+            </div>
+
+            <div class="party-card">
+              <div class="party-label">Executive Summary</div>
+              <p class="party-summary" id="pvSummary">Scope details will appear here.</p>
+            </div>
+          </div>
+
+          <div class="sheet-section">
+            <h2 class="sheet-section-title">Itemized Scope &amp; Investment</h2>
+            <table class="sheet-table">
+              <thead>
+                <tr>
+                  <th style="width: 48%;">Service / Deliverable</th>
+                  <th class="text-right">Qty</th>
+                  <th class="text-right">Unit Price</th>
+                  <th class="text-right">Amount</th>
+                </tr>
+              </thead>
+              <tbody id="pvItemsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="sheet-totals-wrap">
+            <div class="sheet-terms-box">
+              <h3>Terms &amp; Conditions</h3>
+              <p id="pvTerms">Standard payment terms apply.</p>
+            </div>
+
+            <div class="sheet-totals-box">
+              <div class="totals-row">
+                <span>Subtotal</span>
+                <strong id="pvSubtotal">$0.00</strong>
+              </div>
+              <div class="totals-row" id="pvDiscountRow">
+                <span id="pvDiscountLabel">Discount</span>
+                <strong id="pvDiscount">-$0.00</strong>
+              </div>
+              <div class="totals-row">
+                <span id="pvTaxLabel">Tax</span>
+                <strong id="pvTax">$0.00</strong>
+              </div>
+              <div class="totals-row grand">
+                <span>Total Investment</span>
+                <strong id="pvGrandTotal">$0.00</strong>
+              </div>
+            </div>
+          </div>
+
+          <footer class="sheet-signatures">
+            <div class="sig-block">
+              <div class="sig-line"></div>
+              <div class="sig-caption">Authorized Client Signature &amp; Date</div>
+            </div>
+            <div class="sig-block">
+              <div class="sig-line"></div>
+              <div class="sig-caption" id="pvPreparedByCaption">Prepared by Northstar Digital Co.</div>
+            </div>
+          </footer>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
